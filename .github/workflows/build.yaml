@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-  pull_request_target:
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -9,7 +9,7 @@ jobs:
   build-ps1:
     # Building and testing cannot work if the repository owner is not Xeeynamo
     # due to the missing secrets to clone the CI dependencies
-    if: github.repository == 'Xeeynamo/ff7-decomp'
+    if: github.repository == 'sanbai123/ff7-decomp-poc'
     runs-on: ubuntu-24.04
     steps:
     - run: |
