@@ -1,0 +1,76 @@
+//! PSYQ=3.3 FORCE_MEM=true FORCE_ADDR=true COMM=true
+
+#include "jet_private.h"
+
+s32 g_JetTriangleCursor;
+u32 g_JetModelCount;
+JetTriangle* g_JetTriangles;
+JetModel g_JetModelPool[140];
+s32 g_JetQuadCursor;
+JetQuad* g_JetQuads;
+JetModelInfo* g_JetModelInfo;
+
+static JetModel* JetModelAlloc(void);
+static JetQuad* JetQuadsAlloc(s32 count);
+static JetTriangle* JetTrianglesAlloc(s32 count);
+
+void JetModelsReset(void) {
+    g_JetTriangleCursor = 0;
+    g_JetQuadCursor = 0;
+    g_JetModelCount = 0;
+    g_JetTriangles = g_JetXbinAdr.triangles;
+    g_JetQuads = g_JetXbinAdr.quads;
+    g_JetModelInfo = g_JetXbinAdr.modelInfo;
+}
+
+JetModel* JetModelBuild(s32 infoIndex) {
+    JetModel* model;
+    s32 numTri;
+    s32 numQua;
+
+    model = JetModelAlloc();
+    numTri = g_JetModelInfo[infoIndex].triCount;
+    numQua = g_JetModelInfo[infoIndex].quadCount;
+    model->boundsMinX = g_JetModelInfo[infoIndex].boundsMin.vx;
+    model->boundsMaxX = g_JetModelInfo[infoIndex].boundsMax.vx;
+    model->boundsMinZ = g_JetModelInfo[infoIndex].boundsMin.vz;
+    model->boundsMaxZ = g_JetModelInfo[infoIndex].boundsMax.vz;
+    model->unk2 = 0;
+    model->triCount = numTri;
+    model->quadCount = numQua;
+    model->unk8 = 0;
+    model->polyCount = numTri + numQua;
+    model->tris = JetTrianglesAlloc(numTri);
+    model->quads = JetQuadsAlloc(numQua);
+    return model;
+}
+
+static JetModel* JetModelAlloc(void) {
+    JetModel* base;
+    s32 index;
+
+    index = g_JetModelCount;
+    base = g_JetModelPool;
+    g_JetModelCount = index + 1;
+    return &base[index];
+}
+
+static JetTriangle* JetTrianglesAlloc(s32 count) {
+    JetTriangle* base;
+    s32 index;
+
+    index = g_JetTriangleCursor;
+    g_JetTriangleCursor = index + count;
+    base = g_JetTriangles;
+    return &base[index];
+}
+
+static JetQuad* JetQuadsAlloc(s32 count) {
+    JetQuad* base;
+    s32 index;
+
+    index = g_JetQuadCursor;
+    g_JetQuadCursor = index + count;
+    base = g_JetQuads;
+    return &base[index];
+}

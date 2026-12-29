@@ -1,0 +1,811 @@
+version: us
+build_path: build/us
+asm_path: asm/us
+asset_path: assets/us
+src_path: src
+ld_script_path: build/us
+generated_sym_path: build/us
+align: 4
+overlays:
+  - name: main
+    disk_path: disks/us/SCUS_941.63
+    sha1: a95e8b16b97071203b953bb81a33980509262f30
+    base_path: main
+    imports: [
+      field, world, dschange, ending,
+      battle, brom,
+      savemenu, bginmenu, cnfgmenu, itemmenu,
+      chocobo, jet, condor, highway
+    ]
+    symbol_addrs_path:
+    - config/symbols.main.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x80010000
+    gp_value: 0x80062D44
+    bss_size: 0x3C930
+    segments:
+      - [0x800, .rodata, 110B8]
+      - [0x900, .rodata, 14C70]
+      - [0x958, .rodata, 17238]
+      - [0xA9C, .rodata, 1C0EC]
+      - [0xAB4, .rodata, input]
+      - [0xB00, .rodata, 1CDA4]
+      - [0xB14, .rodata, 1F6B4]
+      - [0xB60, .rodata, 26B70]
+      - [0xB94, .rodata, akao]
+      - [0xC38, .rodata, cd]
+      - [0xC9C, .rodata, 34F3C]
+      - [0xCB4, rodata, psxsdk/libspu/spu]
+      - [0xCFC, rodata, psxsdk/libspu/s_si]
+      - [0xD2C, rodata, psxsdk/libspu/s_sca]
+      - [0xD6C, rodata, psxsdk/libspu/s_svva]
+      - [0xDA8, rodata, psxsdk/libetc/vsync]
+      - [0xDB8, rodata, psxsdk/libetc/intr]
+      - [0xE24, rodata, psxsdk/libetc/intr_dma]
+      - [0xE50, rodata, psxsdk/libcd/event]
+      - [0xE68, rodata, psxsdk/libcd/sys]
+      - [0xE70, rodata, psxsdk/libcd/bios]
+      - [0x10C0, rodata, psxsdk/libcd/iso9660]
+      - [0x12AC, rodata, psxsdk/libcd/type]
+      - [0x12B4, rodata, psxsdk/libcd/c_011]
+      - [0x12CC, rodata, psxsdk/libcd/cdread]
+      - [0x1310, rodata, psxsdk/libpress/libpress]
+      - [0x13BC, rodata, psxsdk/libc2/sprintf]
+      - [0x1498, rodata, psxsdk/libgpu/sys]
+      - [0x16C8, rodata, psxsdk/libgpu/prim]
+      - [0x1798, rodata, psxsdk/libgpu/tmd]
+      - [0x18B8, asm, psxsdk/2mbyte]
+      - [0x197C, c, 110B8]
+      - [0x449C, c, swirl]
+      - [0x4CD8, c, 144D8]
+      - [0x50A0, c, btlinit]
+      - [0x5354, c, btlrand]
+      - [0x5470, c, 14C70]
+      - [0x6344, c, 15B44]
+      - [0x6514, c, unzip]
+      - [0x7A38, c, 17238]
+      - [0xC8EC, c, 1C0EC]
+      - [0xCC34, c, input]
+      - [0xD5A4, c, 1CDA4]
+      - [0xFEB4, c, 1F6B4]
+      - [0x16C08, c, menutable]
+      - [0x171C0, c, 26B70]
+      - [0x19BD0, c, akao_init]
+      - [0x1A250, c, akao]
+      - [0x24290, c, cd]
+      - [0x254F0, hasm, lzss]
+      - [0x2573C, c, 34F3C]
+      - [0x26A98, asm, psxsdk/libspu/s_i]
+      - [0x26AB8, asm, psxsdk/libspu/s_ini]
+      - [0x26C2C, asm, psxsdk/libspu/spu]
+      - [0x277D8, asm, psxsdk/libspu/s_dcb]
+      - [0x277FC, asm, psxsdk/libspu/s_m_init]
+      - [0x27850, asm, psxsdk/libspu/s_m_wsa]
+      - [0x27E64, asm, psxsdk/libspu/s_m_int]
+      - [0x28164, asm, psxsdk/libspu/s_snv]
+      - [0x28188, asm, psxsdk/libspu/s_sav]
+      - [0x28390, asm, psxsdk/libspu/s_snc]
+      - [0x283E0, asm, psxsdk/libspu/s_r]
+      - [0x28440, asm, psxsdk/libspu/s_sr]
+      - [0x28510, asm, psxsdk/libspu/s_m_util]
+      - [0x2861C, asm, psxsdk/libspu/s_srmp]
+      - [0x28FFC, asm, psxsdk/libspu/s_grmp]
+      - [0x2904C, asm, psxsdk/libspu/s_srd]
+      - [0x290C4, asm, psxsdk/libspu/s_srv]
+      - [0x290E8, asm, psxsdk/libspu/s_crwa]
+      - [0x29284, asm, psxsdk/libspu/s_si]
+      - [0x293C4, asm, psxsdk/libspu/s_sia]
+      - [0x29404, asm, psxsdk/libspu/s_sic]
+      - [0x29448, asm, psxsdk/libspu/s_cb]
+      - [0x2946C, asm, psxsdk/libspu/s_sk]
+      - [0x29670, asm, psxsdk/libspu/s_gks]
+      - [0x29704, asm, psxsdk/libspu/s_w]
+      - [0x29764, asm, psxsdk/libspu/s_stsa]
+      - [0x297B8, asm, psxsdk/libspu/s_stm]
+      - [0x297EC, asm, psxsdk/libspu/s_stc]
+      - [0x29810, asm, psxsdk/libspu/s_splv]
+      - [0x29834, asm, psxsdk/libspu/s_sca]
+      - [0x29BC8, asm, psxsdk/libspu/s_svv]
+      - [0x29C50, asm, psxsdk/libspu/s_svva]
+      - [0x29DC8, asm, psxsdk/libspu/s_svp]
+      - [0x29E44, asm, psxsdk/libspu/s_svsa]
+      - [0x29EC0, asm, psxsdk/libspu/s_svlsa]
+      - [0x29F3C, asm, psxsdk/libspu/s_svdr]
+      - [0x29FC8, asm, psxsdk/libspu/s_svsl]
+      - [0x2A050, asm, psxsdk/libspu/s_svara]
+      - [0x2A0EC, asm, psxsdk/libspu/s_svsra]
+      - [0x2A1D0, asm, psxsdk/libspu/s_svrra]
+      - [0x2A274, asm, psxsdk/libgte/geo_00]
+      - [0x2A340, asm, psxsdk/libgte/geo_01]
+      - [0x2A3E0, asm, psxsdk/libgte/fog_02]
+      - [0x2A4EC, asm, psxsdk/libgte/cor_05]
+      - [0x2A6DC, asm, psxsdk/libgte/msc00]
+      - [0x2A75C, asm, psxsdk/libgte/msc01]
+      - [0x2A7EC, asm, psxsdk/libgte/msc02]
+      - [0x2AA8C, asm, psxsdk/libgte/msc05]
+      - [0x2AB0C, asm, psxsdk/libgte/msc06]
+      - [0x2AD9C, asm, psxsdk/libgte/msc09]
+      - [0x2AE3C, asm, psxsdk/libgte/mtx_00]
+      - [0x2B85C, asm, psxsdk/libgte/mtx_03]
+      - [0x2B96C, asm, psxsdk/libgte/mtx_04]
+      - [0x2BA7C, asm, psxsdk/libgte/mtx_05]
+      - [0x2BACC, asm, psxsdk/libgte/mtx_06]
+      - [0x2BB2C, asm, psxsdk/libgte/mtx_07]
+      - [0x2BB5C, asm, psxsdk/libgte/mtx_08]
+      - [0x2BC8C, asm, psxsdk/libgte/mtx_09]
+      - [0x2BCBC, asm, psxsdk/libgte/mtx_10]
+      - [0x2BCEC, asm, psxsdk/libgte/mtx_11]
+      - [0x2BD1C, asm, psxsdk/libgte/mtx_12]
+      - [0x2BD3C, asm, psxsdk/libgte/reg03]
+      - [0x2BE4C, asm, psxsdk/libgte/reg08]
+      - [0x2BE6C, asm, psxsdk/libgte/reg09]
+      - [0x2BE7C, asm, psxsdk/libgte/reg10]
+      - [0x2BE9C, asm, psxsdk/libgte/reg11]
+      - [0x2BEBC, asm, psxsdk/libgte/reg12]
+      - [0x2BEDC, asm, psxsdk/libgte/reg13]
+      - [0x2BEEC, asm, psxsdk/libgte/smp]
+      - [0x2C0CC, asm, psxsdk/libgte/smp_00]
+      - [0x2C2DC, asm, psxsdk/libgte/smp_01]
+      - [0x2C3DC, asm, psxsdk/libgte/smp_02]
+      - [0x2C40C, asm, psxsdk/libgte/smp_03]
+      - [0x2C46C, asm, psxsdk/libgte/smp_04]
+      - [0x2C49C, asm, psxsdk/libgte/cmb_00]
+      - [0x2C51C, asm, psxsdk/libgte/cmb_01]
+      - [0x2C57C, asm, psxsdk/libgte/cmb_02]
+      - [0x2C5FC, asm, psxsdk/libgte/cmb_06]
+      - [0x2C68C, asm, psxsdk/libgte/cmb_07]
+      - [0x2C73C, asm, psxsdk/libgte/fgo_00]
+      - [0x2C78C, asm, psxsdk/libgte/fgo_01]
+      - [0x2CA1C, asm, psxsdk/libgte/fgo_02]
+      - [0x2CCAC, asm, psxsdk/libgte/fgo_03]
+      - [0x2CF3C, asm, psxsdk/libgte/fgo_04]
+      - [0x2D0DC, asm, psxsdk/libgte/fgo_05]
+      - [0x2D27C, asm, psxsdk/libgte/fgo_06]
+      - [0x2D41C, asm, psxsdk/libgte/ratan]
+      - [0x2D59C, asm, psxsdk/libgte/patchgte]
+      - [0x2D63C, asm, psxsdk/libetc/pad]
+      - [0x2D6DC, asm, psxsdk/libetc/vsync]
+      - [0x2D8C0, asm, psxsdk/libetc/intr]
+      - [0x2DFD0, asm, psxsdk/libetc/intr_vb]
+      - [0x2E0F8, asm, psxsdk/libetc/intr_dma]
+      - [0x2E3A0, asm, psxsdk/libcd/cdrom]
+      - [0x2E3D0, asm, psxsdk/libcd/event]
+      - [0x2E4D8, asm, psxsdk/libcd/sys]
+      - [0x2EC54, asm, psxsdk/libcd/bios]
+      - [0x3038C, asm, psxsdk/libcd/iso9660]
+      - [0x30D94, asm, psxsdk/libcd/cdread2]
+      - [0x30E48, asm, psxsdk/libcd/type]
+      - [0x31098, asm, psxsdk/libcd/c_002]
+      - [0x310F8, asm, psxsdk/libcd/c_003]
+      - [0x31150, asm, psxsdk/libcd/c_004]
+      - [0x31240, asm, psxsdk/libcd/c_005]
+      - [0x312C8, asm, psxsdk/libcd/c_007]
+      - [0x31384, asm, psxsdk/libcd/c_008]
+      - [0x313C4, asm, psxsdk/libcd/c_009]
+      - [0x31488, asm, psxsdk/libcd/c_010]
+      - [0x314A8, asm, psxsdk/libcd/c_011]
+      - [0x32010, asm, psxsdk/libcd/c_015]
+      - [0x320D8, asm, psxsdk/libcd/cdread]
+      - [0x32714, asm, psxsdk/libpress/libpress]
+      - [0x32DF8, asm, psxsdk/libpress/vlc]
+      - [0x33190, asm, psxsdk/libapi/c57]
+      - [0x331A0, asm, psxsdk/libapi/c68]
+      - [0x331B0, asm, psxsdk/libapi/c112]
+      - [0x331C0, asm, psxsdk/libapi/c114]
+      - [0x331D0, asm, psxsdk/libapi/c159]
+      - [0x331E0, asm, psxsdk/libapi/c161]
+      - [0x331F0, asm, psxsdk/libapi/a07]
+      - [0x33200, asm, psxsdk/libapi/a08]
+      - [0x33210, asm, psxsdk/libapi/a09]
+      - [0x33220, asm, psxsdk/libapi/a10]
+      - [0x33230, asm, psxsdk/libapi/a11]
+      - [0x33240, asm, psxsdk/libapi/a12]
+      - [0x33250, asm, psxsdk/libapi/a13]
+      - [0x33260, asm, psxsdk/libapi/a18]
+      - [0x33270, asm, psxsdk/libapi/a19]
+      - [0x33280, asm, psxsdk/libapi/a20]
+      - [0x33290, asm, psxsdk/libapi/a21]
+      - [0x332A0, asm, psxsdk/libapi/a22]
+      - [0x332B0, asm, psxsdk/libapi/a23]
+      - [0x332C0, asm, psxsdk/libapi/a24]
+      - [0x332D0, asm, psxsdk/libapi/a25]
+      - [0x332E0, asm, psxsdk/libapi/a32]
+      - [0x332F0, asm, psxsdk/libapi/a36]
+      - [0x33300, asm, psxsdk/libapi/a37]
+      - [0x33310, asm, psxsdk/libapi/a39]
+      - [0x33320, asm, psxsdk/libapi/a50]
+      - [0x33330, asm, psxsdk/libapi/a52]
+      - [0x33340, asm, psxsdk/libapi/a53]
+      - [0x33350, asm, psxsdk/libapi/a54]
+      - [0x33360, asm, psxsdk/libapi/a65]
+      - [0x33370, asm, psxsdk/libapi/a66]
+      - [0x33380, asm, psxsdk/libapi/a67]
+      - [0x33390, asm, psxsdk/libapi/a69]
+      - [0x333A0, asm, psxsdk/libapi/a91]
+      - [0x333B0, asm, psxsdk/libapi/l10]
+      - [0x333C0, asm, psxsdk/libapi/counter]
+      - [0x33538, asm, psxsdk/libc2/exit]
+      - [0x33548, asm, psxsdk/libc/a63]
+      - [0x33558, asm, psxsdk/libc/c19]
+      - [0x33568, asm, psxsdk/libc/c23]
+      - [0x33578, asm, psxsdk/libc/c24]
+      - [0x33588, asm, psxsdk/libc/c39]
+      - [0x33598, asm, psxsdk/libc/c42]
+      - [0x335A8, asm, psxsdk/libc/c47]
+      - [0x335B8, asm, psxsdk/libc/c48]
+      - [0x335C8, asm, psxsdk/libc/c63]
+      - [0x335D8, asm, psxsdk/libc2/sprintf]
+      - [0x33E34, asm, psxsdk/libc/c27]
+      - [0x33E44, asm, psxsdk/libc/c46]
+      - [0x33E54, asm, psxsdk/libc2/memmove]
+      - [0x33EC0, asm, psxsdk/libgpu/ext]
+      - [0x34110, asm, psxsdk/libetc/vmode]
+      - [0x34138, asm, psxsdk/libgpu/sys]
+      - [0x36D5C, asm, psxsdk/libapi/c73]
+      - [0x36D6C, asm, psxsdk/libgpu/prim]
+      - [0x374FC, asm, psxsdk/libgpu/tmd]
+      - [0x38C98, asm, psxsdk/libc/c43]
+      - [0x38CA8, asm, psxsdk/libgpu/break]
+      - [0x39168, asm, psxsdk/libcard/c171]
+      - [0x39178, asm, psxsdk/libcard/c172]
+      - [0x39188, asm, psxsdk/libcard/c173]
+      - [0x39198, asm, psxsdk/libcard/card]
+      - [0x391D0, asm, psxsdk/libcard/a78]
+      - [0x391E0, asm, psxsdk/libcard/a80]
+      - [0x391F0, asm, psxsdk/libcard/init]
+      - [0x392AC, asm, psxsdk/libcard/a74]
+      - [0x392BC, asm, psxsdk/libcard/a75]
+      - [0x392CC, asm, psxsdk/libcard/a76]
+      - [0x392DC, asm, psxsdk/libcard/patch]
+      - [0x3947C, asm, psxsdk/libcard/end]
+      - [0x394FC, .data, 110B8]
+      - [0x39584, .data, 144D8]
+      - [0x395F8, .data, unzip]
+      - [0x39760, .data, 48F60]
+      - [0x39860, .data, 17238]
+      - [0x39A08, .data, 1CDA4]
+      - [0x39A44, .data, 1F6B4]
+      - [0x39BA8, .data, ovl]
+      - [0x39D38, .data, akao]
+      - [0x3AE2C, data, 3AE2C]
+      - [0x3AE34, .data, cd]
+      - [0x3AE88, data, psxsdk/libspu/s_ini]
+      - [0x3B2F4, data, psxsdk/libspu/spu]
+      - [0x3B350, data, psxsdk/libspu/s_m]
+      - [0x3B35C, data, psxsdk/libspu/s_rmp]
+      - [0x3B654, data, psxsdk/libgte/sincos]
+      - [0x3BE58, data, psxsdk/libgte/msc00]
+      - [0x3BE68, data, psxsdk/libgte/sqrtbl]
+      - [0x3BFE8, data, psxsdk/libgte/msc02]
+      - [0x3C188, data, psxsdk/libgte/mtx_06]
+      - [0x3C498, data, psxsdk/libgte/cstbl]
+      - [0x40498, data, psxsdk/libgte/ratan]
+      - [0x40C9C, data, psxsdk/libetc/vsync]
+      - [0x40CAC, data, psxsdk/libetc/intr]
+      - [0x41D48, data, psxsdk/libetc/intr_vb]
+      - [0x41D70, data, psxsdk/libetc/intr_dma]
+      - [0x41D98, data, psxsdk/libcd/cdrom]
+      - [0x41DA8, data, psxsdk/libcd/sys]
+      - [0x41E28, data, psxsdk/libcd/bios]
+      - [0x42134, data, psxsdk/libcd/iso9660]
+      - [0x4213C, data, psxsdk/libcd/c_002]
+      - [0x4214C, data, psxsdk/libcd/c_003]
+      - [0x4215C, data, psxsdk/libcd/c_004]
+      - [0x4216C, data, psxsdk/libcd/c_005]
+      - [0x4217C, data, psxsdk/libcd/c_007]
+      - [0x4218C, data, psxsdk/libcd/c_008]
+      - [0x4219C, data, psxsdk/libcd/c_009]
+      - [0x421AC, data, psxsdk/libcd/c_010]
+      - [0x421BC, data, psxsdk/libcd/c_011]
+      - [0x4220C, data, psxsdk/libcd/c_015]
+      - [0x4221C, data, psxsdk/libcd/cdread]
+      - [0x4224C, data, psxsdk/libpress/libpress]
+      - [0x42390, data, psxsdk/libpress/table]
+      - [0x53390, data, psxsdk/libapi/counter]
+      - [0x533A8, data, psxsdk/libc2/sprintf]
+      - [0x533B4, data, psxsdk/libetc/vmode]
+      - [0x533B8, data, psxsdk/libgpu/sys]
+      - [0x53520, data, psxsdk/libgpu/break]
+      - [0x53534, data, psxsdk/libsn/sndef]
+      - [0x5353C, data, psxsdk/libcard/init]
+      - [0x53544, .data, swirl]
+      - [0x5354C, .sdata, btlrand]
+      - [0x53550, .sdata, 14C70]
+      - [0x53554, .sdata, unzip]
+      - [0x53560, .sdata, input]
+      - [0x53578, .sdata, 1CDA4]
+      - [0x535CC, .sdata, 1F6B4]
+      - [0x535FC, .sdata, 26B70]
+      - [0x53610, .sbss, btlrand]
+      - [0x5361C, .sbss, 14C70]
+      - [0x53630, .sbss, 15B44]
+      - [0x53634, .sbss, unzip]
+      - [0x53654, .sbss, 17238]
+      - [0x53694, .sbss, input]
+      - [0x536A0, .sbss, 1F6B4]
+      - [0x536D0, sbss, psxsdk/libgte/patchgte]
+      - [0x536E0, sbss, psxsdk/libcard/patch]
+      - [0x536F0, sbss, psxsdk/libcard/end]
+      - [0x53700, sbss, common]
+      - [0x5E91C, bss, psxsdk/libetc/pad]
+      - [0x5E920, bss, psxsdk/libcd/bios]
+      - [0x5E944, bss, psxsdk/libcd/iso9660]
+      - [0x60D44, bss, psxsdk/libcd/c_004]
+      - [0x60D4C, bss, psxsdk/libcd/c_011]
+      - [0x60D50, bss, psxsdk/libgpu/sys]
+      - [0x60E90, bss, psxsdk/libgpu/tmd]
+      - [0x60EA4, bss]
+  - name: batini
+    disk_path: disks/us/BATTLE/BATINI.X.dec
+    sha1: 2771b06f7249d34ed8a4f8c94e6047f70278e17c
+    base_path: battle
+    imports: [main, battle]
+    symbol_addrs_path:
+      - config/symbols.batini.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x801B0000
+    segments:
+      - [0, .rodata, batini]
+      - [0x50, c, batini]
+  - name: batres
+    disk_path: disks/us/BATTLE/BATRES.X.dec
+    sha1: e7ae9182df1c8ee457bae5bf7d7dc63c61a8c3d8
+    base_path: battle
+    imports: [main, battle]
+    symbol_addrs_path:
+      - config/symbols.batres.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x801B0000
+    bss_size: 0x4
+    segments:
+      - [0, c, batres]
+  - name: battle
+    disk_path: disks/us/BATTLE/BATTLE.X.dec
+    sha1: c82690f814b18664c3b2d024f4edeea5743995d9
+    base_path: battle
+    imports: [
+      main, batini, batres,
+      barrier, brizad, lv5deth, thunder, mabaria, refrec, fire, faira, brizara, thundera, choco0
+    ]
+    symbol_addrs_path:
+      - config/symbols.battle.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x800A0000
+    bss_size: 0x70684
+    segments:
+      - [0x0, .rodata, battle]
+      - [0x5BC, .rodata, battle1]
+      - [0x888, .rodata, battle2]
+      - [0xDD4, .rodata, battle3]
+      - [0x1158, c, battle]
+      - [0x130E4, c, battle1]
+      - [0x27B60, c, battle2]
+      - [0x38A04, c, battle3]
+      - [0x47A38, .data, battle]
+      - [0x47D08, data]
+      - [0x4F5B0, .data, battle2]
+      - [0x501DC, data]
+      - [0x538AC, bss]
+  - name: brom
+    disk_path: disks/us/BATTLE/BROM.X.dec
+    sha1: ebc7a6559f677d1caef8c5db5fd884fd9e0ab156
+    base_path: brom
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.brom.us.txt
+    migrate_rodata_to_functions: false
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, c, brom]
+      - [0x6B4, .data, brom]
+  - name: dschange
+    disk_path: disks/us/FIELD/DSCHANGE.X
+    sha1: e884441c5ceacdeb94e16a603b73ca53706078e8
+    base_path: dschange
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.dschange.us.txt
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, c, dschange]
+      - [0x1580, .data, dschange]
+      - [0x15E0, .bss, dschange]
+  - name: ending
+    disk_path: disks/us/FIELD/ENDING.X
+    sha1: 1b3fbf999913024209b23a1bb8a6874a66fc19ba
+    base_path: ending
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.ending.us.txt
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, .rodata, ending]
+      - [0x30, c, ending]
+      - [0x3934, .data, ending]
+      - [0x6524, .bss, ending]
+  - name: field
+    disk_path: disks/us/FIELD/FIELD.BIN.dec
+    sha1: 9d4dc1688526f48a5e0706228e6a751d01871396
+    base_path: field
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.field.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, .rodata, field_main]
+      - [0x24, .rodata, field_loop]
+      - [0x54, .rodata, field_bg]
+      - [0xA4, .rodata, field_entity]
+      - [0xDC, .rodata, field_camera]
+      - [0xE0, .rodata, field_model]
+      - [0x104, .rodata, field_kawai_char_model]
+      - [0x13C, .rodata, field_event]
+      - [0x1D4, .rodata, field_opcodes]
+      - [0xFF8, .rodata, field_dialog]
+      - [0x12A8, .rodata, field_debug]
+      - [0x1368, c, field_main]
+      - [0x2314, c, field_loop]
+      - [0x3020, c, field_bg]
+      - [0x5FB4, c, field_entity]
+      - [0xA930, c, field_camera]
+      - [0xB4AC, c, field_rain]
+      - [0xB9C8, c, field_battle]
+      - [0xBF0C, c, field_arrow]
+      - [0xC35C, c, field_model]
+      - [0xFDE4, c, field_kawai_char_model]
+      - [0x1A534, c, field_event]
+      - [0x1C9FC, c, field_opcodes]
+      - [0x34838, c, field_dialog]
+      - [0x37D6C, c, field_debug]
+      - [0x3A5B8, .data, field_fileInfo]
+      - [0x3EF80, .data, field_main]
+      - [0x3EF88, .data, field_entity]
+      - [0x3F08C, .data, field_camera]
+      - [0x3F0DC, .data, field_kawai_char_model]
+      - [0x40208, .data, field_event]
+      - [0x40228, .data, field_opcodes]
+      - [0x40638, .data, field_rand]
+      - [0x40738, .data, field_dialog]
+  - name: bginmenu
+    disk_path: disks/us/MENU/BGINMENU.MNU
+    sha1: af17d71fa4738e53ec50df5d15d992a355500223
+    base_path: menu
+    imports: [main]
+    symbol_addrs_path:
+    - config/symbols.bginmenu.us.txt
+    vram_start: 0x801D0000
+    segments:
+      - [0x0, c, bginmenu]
+      - [0x7F0, data]
+      - [0x860, bss]
+  - name: cnfgmenu
+    disk_path: disks/us/MENU/CNFGMENU.MNU
+    sha1: 20450f6e53a204f0f3b251a3864f125bc7b27bb6
+    base_path: menu
+    imports: [main]
+    symbol_addrs_path:
+    - config/symbols.cnfgmenu.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x801D0000
+    segments:
+      - [0x0, .rodata, cnfgmenu]
+      - [0x40, c, cnfgmenu]
+      - [0x1AA8, .data, cnfgmenu]
+      - [0x24CC, .bss, cnfgmenu]
+  - name: savemenu
+    disk_path: disks/us/MENU/SAVEMENU.MNU
+    sha1: 430d54dbe01d9a0c670b1d2d2b5c642bdd1b3199
+    base_path: menu
+    imports: [main]
+    symbol_addrs_path:
+    - config/symbols.savemenu.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x801D0000
+    segments:
+      - [0x0, .rodata, savemenu]
+      - [0x3B8, .rodata, title]
+      - [0x408, c, savemenu]
+      - [0x2B58, c, title]
+      - [0x4EC4, .data, savemenu]
+      - [0x4EDC, tim, buster, savemenu]
+      - [0xEEDC, .data, savemenu]
+      - [0xF10C, saveicons, 15, savemenu]
+      - [0x12C78, .data, savemenu]
+      - [0x13650, .data, title]
+      - [0x13698, .bss, title]
+      - [0x13F2C, .bss, savemenu]
+  - name: itemmenu
+    disk_path: disks/us/MENU/ITEMMENU.MNU
+    sha1: baf50a4ab2d364d0a712b9f74ee69029db0b3b5c
+    base_path: menu
+    imports: [main]
+    symbol_addrs_path:
+    - config/symbols.itemmenu.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x801D0000
+    segments:
+      - [0x0, .rodata, itemmenu]
+      - [0x1E8, c, itemmenu]
+      - [0x3260, data, itemmenu]
+      - [0x4020, bss]
+  - name: world
+    disk_path: disks/us/WORLD/WORLD.BIN.dec
+    sha1: a6b26b066e6fb8b5985c928d76faeb6f5f29ce2c
+    base_path: world
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.world.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x800A0000
+    bss_size: 0x1D978
+    segments:
+      - [0x0, .rodata, world]
+      - [0xB40, c, world]
+      - [0x1D124, asm, world_unk]
+      - [0x1FBF0, c, world2]
+      - [0x265EC, data, world]
+  - name: chocobo
+    disk_path: disks/us/MINI/CHOCOBO.BIN.dec
+    sha1: d5ada4f6281dcaec86005dd4429a1f18240f752a
+    base_path: mini/chocobo
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.chocobo.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, .rodata, chocobo]
+      - [0x18, .rodata, ch_init]
+      - [0x30, .rodata, ch_track]
+      - [0x34, .rodata, ch_racer]
+      - [0x68, .rodata, ch_camera]
+      - [0xC0, .rodata, ch_hud]
+      - [0xDC, .rodata, ch_bet]
+      - [0x2d0, c, chocobo]
+      - [0x1630, c, ch_init]
+      - [0x2984, c, ch_track]
+      - [0x3308, c, ch_racer]
+      - [0x7840, c, ch_camera]
+      - [0x89A0, c, ch_angle]
+      - [0x8AE8, c, ch_hud]
+      - [0x9D94, c, ch_bet]
+      - [0xD91C, c, chocobo_model]
+      - [0x11250, data]
+      - [0x122D0, .data, ch_data]
+      - [0x166CC, data]
+      - [0x167B8, .data, chocobo_model]
+      - [0x16BB8, data]
+  - name: jet
+    disk_path: disks/us/MINI/JET.BIN.dec
+    sha1: 46a9f4dd9071786adedc169b0e5463874b1f965a
+    base_path: mini/jet
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.jet.us.txt
+    migrate_rodata_to_functions: false
+    vram_start: 0x800A0000
+    bss_size: 0x45B18
+    segments:
+      - [0x0, .rodata, jet]
+      - [0x8, .rodata, jet_object]
+      - [0x410, .rodata, jet_collide]
+      - [0x450, c, jet]
+      - [0x3AAC, c, jet_object]
+      - [0x70D4, c, jet_collide]
+      - [0x7AF8, c, jet_model]
+      - [0x7C88, c, jet_buffer]
+      - [0x8010, c, jet_node]
+      - [0x8310, .data, jet]
+      - [0x83F0, hasm, jet_gte]
+      - [0x8918, bss]
+  - name: condor
+    disk_path: disks/us/MINI/CONDOR.BIN.dec
+    sha1: c4fe080886805df17712d160375eb9660eb5a2f8
+    base_path: mini/condor
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.condor.us.txt
+    migrate_rodata_to_functions: true
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, .rodata, condor]
+      - [0x37C, c, condor]
+      - [0x1E7D8, data, condor]
+  - name: highway
+    disk_path: disks/us/MINI/HIGHWAY.BIN.dec
+    sha1: bc0d4793380d2aa5715e971befb49add8ef7829a
+    base_path: mini/highway
+    imports: [main]
+    symbol_addrs_path:
+      - config/symbols.highway.us.txt
+    migrate_rodata_to_functions: false
+    vram_start: 0x800A0000
+    segments:
+      - [0x0, .rodata, highway_track]
+      - [0x10, .rodata, highway_collide]
+      - [0x50, .rodata, highway_race]
+      - [0xD0, c, highway]
+      - [0x3BC8, c, highway_node]
+      - [0x4144, c, highway_track]
+      - [0x7050, c, highway_rider]
+      - [0xC680, c, highway_collide]
+      - [0xD0A4, c, highway_race]
+      - [0xE6B4, c, highway_hud]
+      - [0xECE4, c, highway_draw]
+      - [0xFE98, c, highway_object]
+      - [0x10698, c, highway_model]
+      - [0x112B0, c, highway_model_gte]
+      - [0x12760, c, highway_model2]
+      - [0x13BF8, asm, highway_gte]
+      - [0x141C8, .data, highway]
+      - [0x143BC, data, highway_remaining]
+  - name: barrier
+    disk_path: disks/us/MAGIC/BARRIER.BIN
+    sha1: e93c458117a937879f1a6d8c956dfbdacd6286e0
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0x20008
+    symbol_addrs_path:
+      - config/symbols.magic-barrier.us.txt
+    segments:
+      - [0, c, barrier]
+      - [0xB68, .data, barrier]
+      - [0xCC0, .bss, barrier]
+  - name: brizad
+    disk_path: disks/us/MAGIC/BRIZAD.BIN
+    sha1: d06ef02a1e37a85eb6c0206c9793a44a713bfe82
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0x20004
+    symbol_addrs_path:
+      - config/symbols.magic-brizad.us.txt
+    segments:
+      - [0, c, brizad]
+      - [0x3f0, data, brizad_model]
+      - [0x1004, .data, brizad]
+      - [0x1014, .bss, brizad]
+  - name: lv5deth
+    disk_path: disks/us/MAGIC/LV5DETH.BIN
+    sha1: 860f9495082983be362f605ca5da4968adf4c025
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-lv5deth.us.txt
+    segments:
+      - [0, c, lv5deth]
+      - [0x5e0, data, lv5deth_model]
+      - [0x10E44, .data, lv5deth]
+      - [0x10E50, data, lv5deth_buffers]
+  # THUNDER.BIN -- "Bolt", the tier-1 lightning spell
+  - name: thunder
+    disk_path: disks/us/MAGIC/THUNDER.BIN
+    sha1: 5767aed5f73876075f01b3958a2e4738fa33b043
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-thunder.us.txt
+    segments:
+      - [0, c, thunder]
+      - [0x73c, data, thunder_model]
+      - [0x10E2C, .data, thunder]
+  # MABARIA.BIN -- "MBarrier", the magic-damage half of Wall
+  - name: mabaria
+    disk_path: disks/us/MAGIC/MABARIA.BIN
+    sha1: 9169442d3e1702b7ad4425d95367f52334f84d60
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-mabaria.us.txt
+    segments:
+      - [0, c, mabaria]
+      - [0x5b4, data, mabaria_model]
+      - [0xC90, .data, mabaria]
+  # REFREC.BIN -- "Reflect"
+  - name: refrec
+    disk_path: disks/us/MAGIC/REFREC.BIN
+    sha1: f13cbfffcc3222a493c03ac6ba801102c512e5a2
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-refrec.us.txt
+    segments:
+      - [0, c, refrec]
+      - [0x584, data, refrec_model]
+      - [0xC00, .data, refrec]
+  # FIRE.BIN -- "Fire", the tier-1 fire spell
+  - name: fire
+    disk_path: disks/us/MAGIC/FIRE.BIN
+    sha1: f97e855561ac37c55ff049503f6d70f065b61197
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0x8004
+    symbol_addrs_path:
+      - config/symbols.magic-fire.us.txt
+    segments:
+      - [0, c, fire]
+      - [0x39c, data, fire_model]
+      - [0x105F8, .data, fire]
+      - [0x10604, .bss, fire]
+  # FAIRA.BIN -- "Fire2", the tier-2 fire spell
+  - name: faira
+    disk_path: disks/us/MAGIC/FAIRA.BIN
+    sha1: fcd7a3209d88f529aab3076ea8f7587d6eb3e074
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0x20024
+    symbol_addrs_path:
+      - config/symbols.magic-faira.us.txt
+    segments:
+      - [0, c, faira]
+      - [0x3a4, data, faira_model]
+      - [0xD7B8, .data, faira]
+      - [0xD7C8, bss, faira]
+  # BRIZARA.BIN -- "Ice2", the tier-2 ice spell
+  - name: brizara
+    disk_path: disks/us/MAGIC/BRIZARA.BIN
+    sha1: bbeb47124e8c8582bab9c3cd2c78ebcd87529d62
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0x20004
+    symbol_addrs_path:
+      - config/symbols.magic-brizara.us.txt
+    segments:
+      - [0, c, brizara]
+      - [0x7a4, data, brizara_model]
+      - [0x8F78, .data, brizara]
+      - [0x8F98, .bss, brizara]
+  # CHOCO0.BIN -- "Choco/Mog", the chocobo-and-moogle summon
+  - name: choco0
+    disk_path: disks/us/MAGIC/CHOCO0.BIN
+    sha1: 95578b626039a74f898479045a7ab394cc14c5ff
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    bss_size: 0xA0
+    migrate_rodata_to_functions: true
+    symbol_addrs_path:
+      - config/symbols.magic-choco0.us.txt
+    segments:
+      - [0, .rodata, choco0]
+      - [0x38, c, choco0]
+      - [0x2074, tim, choco0_texture]
+      - [0x22354, .data, choco0_frames]
+      - [0x2267C, data, choco0_model]
+      - [0x35754, .data, choco0]
+      - [0x35978, .bss, choco0]
+  # THUNDERA.BIN -- "Bolt2", the tier-2 lightning spell
+  - name: thundera
+    disk_path: disks/us/MAGIC/THUNDERA.BIN
+    sha1: 29c8b0352638357bb635d9320328f738e1dc7476
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-thundera.us.txt
+    segments:
+      - [0, c, thundera]
+      - [0x97c, data, thundera_model]
+      - [0x190BC, .data, thundera]
+  # SENNKOKU.BIN -- "Death Sentence" and "Roulette" (enemy skills)
+  - name: sennkoku
+    disk_path: disks/us/MAGIC/SENNKOKU.BIN
+    sha1: 122301325eed5dc29a99482f897cc98bc8cf9344
+    base_path: magic
+    imports: [main, battle]
+    vram_start: 0x801B0000
+    symbol_addrs_path:
+      - config/symbols.magic-sennkoku.us.txt
+    segments:
+      - [0, c, sennkoku]
+      - [0x930, data, sennkoku_model]
+      - [0x559C, data, sennkoku_buffers]

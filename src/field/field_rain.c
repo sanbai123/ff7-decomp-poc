@@ -1,0 +1,118 @@
+//! PSYQ=3.3 CC1=2.6.3
+#include <game.h>
+#include <libetc.h>
+#include "field_private.h"
+
+struct FieldRain {
+    /* 0x00 */ SVECTOR p1;
+    /* 0x08 */ SVECTOR p2;
+    /* 0x10 */ s16 wait;
+    /* 0x12 */ s16 rndSeed;
+    /* 0x14 */ s16 z;
+    /* 0x16 */ s16 render;
+};
+
+extern struct FieldRain g_FieldRain[64];
+
+void FieldRainInit(FieldRenderData* renderData) {
+    LINE_F2* line;
+    s32 i;
+    s32 adjustedIndex;
+
+    for (i = 0; i < LEN(g_FieldRain); i++) {
+        g_FieldRain[i].render = 0;
+        g_FieldRain[i].rndSeed = i * 4;
+        g_FieldRain[i].wait = i % 8;
+
+        line = &renderData->rain[i];
+
+        SetLineF2(line);
+        SetSemiTrans(line, 1);
+
+        renderData->rain[i].r0 = 0x10;
+        renderData->rain[i].g0 = 0x10;
+        renderData->rain[i].b0 = 0x10;
+    }
+
+    SetDrawMode(&renderData->rainDm, 0, 0, GetTPage(0, 1, 0, 0) & 0xFFFF, NULL);
+}
+
+void FieldRainAddToRender(u_long* ot, LINE_F2* rain, MATRIX* matrix, DR_MODE* rainDm) {
+    int p;
+    int flag;
+    s32 i;
+    s32 j;
+
+    PushMatrix();
+    SetRotMatrix(matrix);
+    SetTransMatrix(matrix);
+
+    for (i = 0, j = 0; i < LEN(g_FieldRain); i++) {
+        // 12 * sizeof(s16) = 24 bytes (0x18), the exact size of FieldRain
+        if (g_FieldRain[i].render == 1) {
+            RotTransPers(&g_FieldRain[i].p1, (int*)&rain->x0, &p, &flag);
+            RotTransPers(&g_FieldRain[i].p2, (int*)&rain->x1, &p, &flag);
+            AddPrim(ot, rain);
+        }
+        rain++;
+    }
+
+    PopMatrix();
+
+    addPrim(ot, rainDm);
+}
+
+void FieldRainUpdate(void) {
+    s32 i;
+    s32 limit;
+    s32 player;
+    s32 vz;
+
+    if ((Savemap.memory_bank_5[0x83] & 0x80) == 0) {
+        if (g_RainForce != 0) {
+            g_RainForce--;
+        }
+    } else {
+        if (g_RainForce != 255) {
+            g_RainForce++;
+        }
+    }
+
+    limit = g_RainForce / 4;
+    player = g_PlayerModelId;
+
+    for (i = 0; i < 0x40; i++) {
+        if (g_FieldRain[i].wait == 0) {
+            if (i < limit) {
+                u8 seed3;
+
+                g_FieldRain[i].render = 1;
+                g_FieldRain[i].rndSeed++;
+                g_FieldRain[i].wait = 7;
+
+                g_FieldRain[i].p2.vx =
+                    (g_FieldEntity[player].PosX >> 12) + g_RandomTable[g_FieldRain[i].rndSeed & 0xFF] * 12 - 0x600;
+
+                seed3 = g_FieldRain[i].rndSeed * 3;
+                g_FieldRain[i].p2.vy = (g_FieldEntity[player].PosY >> 12) + g_RandomTable[seed3] * 12 - 0x600;
+
+                g_FieldRain[i].p1.vx = g_FieldRain[i].p2.vx;
+                g_FieldRain[i].p1.vy = g_FieldRain[i].p2.vy;
+
+                g_FieldRain[i].z = (g_FieldEntity[player].PosZ >> 12) - 0x300;
+            } else {
+                g_FieldRain[i].wait = 1;
+                g_FieldRain[i].render = 0;
+            }
+        }
+
+        g_FieldRain[i].p2.vz = g_FieldRain[i].z + (g_FieldRain[i].wait & 0x7) * 0x80;
+
+        vz = (g_FieldRain[i].wait & 0x7) * 0x80;
+        vz += 0x100;
+
+        g_FieldRain[i].p1.vz = g_FieldRain[i].z + vz;
+
+        g_FieldRain[i].wait--;
+    }
+}

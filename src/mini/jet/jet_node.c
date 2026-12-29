@@ -1,0 +1,117 @@
+//! PSYQ=3.3 FORCE_MEM=true FORCE_ADDR=true COMM=true
+
+#include "jet_private.h"
+
+JetNode g_JetNodeListHeads[10];
+JetNode g_JetNodePool[200];
+s16 g_JetNodeFreeList[200];
+s16 g_JetNextFreeNode;
+JetNode g_JetNodeListTails[10];
+JetNode g_JetRootNode;
+
+static s16 JetNodeIndexAlloc(void);
+static void JetNodeIndexFree(s16 index);
+static void JetNodeInit(JetNode* node, s16 index);
+static void JetNodeLink(JetNode* node, JetNode* parent);
+static void JetNodeUnlink(JetNode* node);
+
+void JetNodesInit(void) {
+    JetNode* head;
+    JetNode* tail;
+    s32 i;
+
+    JetNodeInit(&g_JetRootNode, 0);
+    g_JetRootNode.depth = 0;
+    g_JetNextFreeNode = 0;
+    for (i = 0; i < LEN(g_JetNodeFreeList); i++) {
+        g_JetNodeFreeList[i] = i + 1;
+    }
+    for (i = 0; i < LEN(g_JetNodeListHeads); i++) {
+        head = &g_JetNodeListHeads[i];
+        tail = &g_JetNodeListTails[i];
+        head->prev = NULL;
+        head->next = tail;
+        tail->prev = head;
+        tail->next = NULL;
+    }
+}
+
+static void JetNodeInit(JetNode* node, s16 index) {
+    node->m.m[0][0] = 0x1000;
+    node->m.m[1][1] = 0x1000;
+    node->m.m[2][2] = 0x1000;
+    node->m.t[0] = 0;
+    node->m.t[1] = 0;
+    node->m.t[2] = 0;
+    node->m.m[0][1] = 0;
+    node->m.m[0][2] = 0;
+    node->m.m[1][0] = 0;
+    node->m.m[1][2] = 0;
+    node->m.m[2][0] = 0;
+    node->m.m[2][1] = 0;
+    node->parent = &g_JetRootNode;
+    node->index = index;
+    node->prev = 0;
+    node->next = 0;
+}
+
+JetNode* JetNodeAlloc(
+    s16 modelId, s32 arg1, s32 arg2, s32 arg3, JetNode* parent, s32 x, s32 y, s32 z, s16 rotX, s16 rotY, s16 rotZ) {
+    SVECTOR rot;
+    JetNode* node;
+    JetNode* pool;
+    s16 index;
+
+    index = JetNodeIndexAlloc();
+    pool = g_JetNodePool;
+    node = &pool[index];
+    JetNodeLink(node, parent);
+    node->model = g_JetModelTable[modelId];
+    node->modelId = modelId;
+    node->index = index;
+    setVector(&rot, rotX, rotY, rotZ);
+    RotMatrix(&rot, &node->m);
+    node->m.t[0] = x;
+    node->m.t[1] = y;
+    node->m.t[2] = z;
+    return node;
+}
+
+void JetNodeFree(JetNode* node) {
+    JetNodeUnlink(node);
+    JetNodeIndexFree(node->index);
+}
+
+static s16 JetNodeIndexAlloc(void) {
+    s16 index;
+
+    index = g_JetNextFreeNode;
+    g_JetNextFreeNode = g_JetNodeFreeList[index];
+
+    return index;
+}
+
+static void JetNodeIndexFree(s16 index) {
+    s16* slot;
+
+    slot = &g_JetNodeFreeList[index];
+    *slot = g_JetNextFreeNode;
+    g_JetNextFreeNode = index;
+}
+
+static void JetNodeLink(JetNode* node, JetNode* parent) {
+    s16 depth;
+
+    node->parent = parent;
+    depth = parent->depth + 1;
+    node->depth = depth;
+    node->prev = g_JetNodeListTails[depth].prev;
+    node->next = node->prev->next;
+    g_JetNodeListTails[depth].prev->next = node;
+    g_JetNodeListTails[depth].prev = node;
+}
+
+static void JetNodeUnlink(JetNode* node) {
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+}

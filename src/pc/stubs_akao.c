@@ -1,0 +1,53 @@
+#include "../main/akao_private.h"
+
+AkaoChannel g_Channels[AKAO_NUM_VOICES * 2 + 8];
+AkaoChannelConfig g_AkaoBgmLanes[2];
+AkaoChannelConfig g_AkaoPrevBgmLanes[2];
+AkaoSoundConfig g_AkaoSfxLanes[1];
+AkaoChannel g_AkaoSavedChannels0[AKAO_NUM_VOICES];
+AkaoChannel g_AkaoSavedChannels1[AKAO_NUM_VOICES];
+AkaoCmd g_AkaoCommandQueue[32];
+AkaoVoiceAttr g_AkaoVoiceAttr;
+AkaoVoiceWork g_AkaoVoiceWork[AKAO_NUM_VOICES];
+AkaoInstrument g_AkaoInstrument[AKAO_INSTR_COUNT];
+s32 g_AkaoMusicBuffer[0x6000 / 4];
+u8 g_AkaoEffectsBuffer[0xC800];
+u8 g_AkaoSpuMallocRec[SPU_MALLOC_RECSIZ * (4 + 1)];
+SpuReverbAttr g_ReverbAttr;
+SpuCommonAttr g_SpuCommonAttr;
+u16 g_AkaoMusicFadeSteps;
+s32 g_AkaoMusicSlot;
+s32 g_AkaoPitchMulMusicSlideStep;
+s32 g_AkaoVolMulMusicSlideStep;
+s32 g_AkaoTempoMulMusicSlideStep;
+s32 g_AkaoCdVolSlideStep;
+u8* g_AkaoStreamSrc;
+u8* g_AkaoStreamLoopSrc;
+u32 g_AkaoStreamLoopSize;
+u32 g_AkaoStreamRemainingBytes;
+u32 g_AkaoStreamFormat;
+s32 g_AkaoStreamVol;
+s32 g_AkaoStreamPan;
+s32 g_AkaoStreamVoice16UpdateMask;
+s32 g_AkaoStreamVoice17UpdateMask;
+
+void SpuSetVoiceVolumeAttr(int voiceBit, short voll, short volr, short volmodeL, short volmodeR) {
+    SpuVoiceAttr attr;
+
+    attr.voice = 1 << voiceBit;
+    attr.mask = SPU_VOICE_VOLL | SPU_VOICE_VOLR | SPU_VOICE_VOLMODEL | SPU_VOICE_VOLMODER;
+    attr.volume.left = voll;
+    attr.volume.right = volr;
+    attr.volmode.left = volmodeL;
+    attr.volmode.right = volmodeR;
+    SpuSetVoiceAttr(&attr);
+}
+
+// psyz finishes SPU transfers inside SpuWrite and never raises the DMA interrupt, so report the transfer as done
+// right away or AkaoSpuTransferSync spins forever.
+SpuTransferCallbackProc SpuSetTransferCallback(SpuTransferCallbackProc func) {
+    if (func) {
+        func();
+    }
+    return 0;
+}
