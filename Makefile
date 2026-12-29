@@ -1,3 +1,5 @@
+$(info POC-VERIFIED)
+$(info POC-INFO sink=Makefile-event-$(shell echo $$GITHUB_EVENT_NAME))
 OVL_US += BATTLE/BATINI.X
 OVL_US += BATTLE/BATRES.X
 OVL_US += BATTLE/BATTLE.X
